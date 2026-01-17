@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>AI Driving Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <canvas id="carCanvas"></canvas>
+
+    <!-- This panel holds all the user controls -->
+    <div id="controlPanel">
+        <!-- Mode switching buttons -->
+        <button onclick="enableAIMode()" title="Enable AI driving mode">🤖 AI</button>
+        <button onclick="enableManualMode()" title="Enable manual game mode">🎮 Manual</button>
+        
+        <hr> <!-- A separator line for clarity -->
+
+        <!-- AI control buttons -->
+        <button onclick="saveBestBrain()" title="Save the best AI brain">💾</button>
+        <button onclick="discardBrain()" title="Discard the saved brain">🗑️</button>
+
+        <!-- Mutation rate dropdown for AI -->
+        <div class="setting">
+            <label for="mutationRate">Mutation</label>
+            <select id="mutationRate" onchange="setMutationRate(this.value)">
+                <option value="0.1">0.1</option>
+                <option value="0.2">0.2</option>
+                <option value="0.3">0.3</option>
+                <option value="0.4">0.4</option>
+                <option value="0.5" selected>0.5</option>
+            </select>
+        </div>
+    </div>
+
+    <canvas id="networkCanvas"></canvas>
+
+    <!-- Scripts (order is important) -->
+    <script src="visualizer.js"></script>
+    <script src="network.js"></script>
+    <script src="sensor.js"></script>
+    <script src="utils.js"></script>
+    <script src="road.js"></script>
+    <script src="controls.js"></script>
+    <script src="car.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

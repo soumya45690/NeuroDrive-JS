@@ -1,0 +1,89 @@
+/* Overall page layout */
+body {
+    margin: 0;
+    background: #4a4a4a;
+    color: #f2f2f2;
+    display: flex;
+    justify-content: center;   /* center horizontally */
+    align-items: center;       /* center vertically */
+    height: 100vh;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Left canvas: driving view */
+#carCanvas {
+    background: #d8d8d8;
+}
+
+/* Right canvas: neural network / debug view */
+#networkCanvas {
+    background: #101010;
+}
+
+/* Panel that holds all buttons and settings
+   Now it is its own flex item BETWEEN the canvases,
+   not fixed on top of the road. */
+#controlPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 8px;
+    margin: 0 10px;                    /* space between canvases */
+    background: #f9fafb;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Thin separator line between mode buttons and AI controls */
+#controlPanel hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #d1d5db;
+    margin: 4px 0;
+}
+
+/* Buttons in the control panel */
+#controlPanel button {
+    border: none;
+    border-radius: 5px;
+    padding: 5px 8px;
+    cursor: pointer;
+    font-size: 14px;
+    background: #ffffffdd;
+    color: #222;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+/* Hover effect for buttons */
+#controlPanel button:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Small container for label + select (mutation setting) */
+#controlPanel .setting {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: #e5e7eb;
+}
+
+/* Label next to dropdown */
+#controlPanel .setting label {
+    font-size: 12px;
+    color: #111827;
+}
+
+/* Mutation dropdown */
+#controlPanel .setting select {
+    border-radius: 4px;
+    border: 1px solid #9ca3af;
+    padding: 2px 4px;
+    font-size: 12px;
+    background: white;
+    cursor: pointer;
+}
